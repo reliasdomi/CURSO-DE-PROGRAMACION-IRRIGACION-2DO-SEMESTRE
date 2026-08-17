@@ -3,6 +3,7 @@
     - ELIAS DOMINGUEZ RUBEN
     - BISTRAIN BORRAZ ANGEL GABRIEL
     - CRUZ SIBAJA GIBRAN FRANCISCO
+    - ORTIZ UGARTE JONATAN
     - TORRES VALENCIA MARIO ALBERTO
   ================================================================== }
 unit U_Figuras;
@@ -39,6 +40,7 @@ type
     procedure B_LimpiarClick(Sender: TObject);
     procedure B_SalirClick(Sender: TObject);
     procedure PB_DibujoPaint(Sender: TObject);
+    procedure SoloReal(Sender: TObject; var Key: Char);
   private
     FTipo: integer;
     FParam: array[1..4] of double;
@@ -58,6 +60,12 @@ uses
   U_Comun, Math;
 
 {$R *.dfm}
+
+{ Solo digitos, punto decimal y borrar (estilo filtro del profe). }
+procedure TF_Figuras.SoloReal(Sender: TObject; var Key: Char);
+begin
+  if not (Key in ['0'..'9', '.', #8]) then Key := #0;
+end;
 
 procedure TF_Figuras.Preparar(k: integer);
 begin

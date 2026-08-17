@@ -3,6 +3,7 @@
     - ELIAS DOMINGUEZ RUBEN
     - BISTRAIN BORRAZ ANGEL GABRIEL
     - CRUZ SIBAJA GIBRAN FRANCISCO
+    - ORTIZ UGARTE JONATAN
     - TORRES VALENCIA MARIO ALBERTO
   ================================================================== }
 unit U_Comun;
@@ -194,7 +195,9 @@ end;
 procedure Pausa;
 var s: string;
 begin
+  TextColor(LightMagenta);
   Write('Pulse ENTER para continuar...');
+  TextColor(White);
   ReadLn(s);
 end;
 
@@ -217,7 +220,8 @@ function Abre_ventana(const Titulo: string): boolean;
 var gd, gm: smallint;
 begin
   if Ventana_abierta then begin CloseGraph; Ventana_abierta := False; end;
-  gd := Detect;
+  gd := VGA;        { modo fijo 640x480 para evitar ventanas muy grandes }
+  gm := VGAHi;
   InitGraph(gd, gm, '');
   if GraphResult <> grOk then
   begin
@@ -235,7 +239,8 @@ begin
   OutTextXY(ANCHO div 2, 22, Titulo);
   SetColor(LightGray);
   OutTextXY(ANCHO div 2, 36, 'ELIAS DOMINGUEZ RUBEN   -   BISTRAIN BORRAZ ANGEL GABRIEL');
-  OutTextXY(ANCHO div 2, 46, 'CRUZ SIBAJA GIBRAN FRANCISCO   -   TORRES VALENCIA MARIO ALBERTO');
+  OutTextXY(ANCHO div 2, 46, 'CRUZ SIBAJA GIBRAN FRANCISCO   -   ORTIZ UGARTE JONATAN');
+  OutTextXY(ANCHO div 2, 56, 'TORRES VALENCIA MARIO ALBERTO');
   SetTextJustify(LeftText, TopText);
   SetColor(White);
   Abre_ventana := True;

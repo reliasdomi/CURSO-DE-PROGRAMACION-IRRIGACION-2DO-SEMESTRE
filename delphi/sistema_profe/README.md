@@ -1,52 +1,62 @@
-# Entrega 3 — Delphi VCL (estilo profesor)
+# Delphi - sistema_profe
 
-Sistema de los **42 programas del curso** en Delphi VCL, programado al estilo del profesor:
-formulario principal con `TMainMenu` que abre **un formulario por categoría**, con cuadros de
-texto, botones y `TStringGrid` (como sus ejemplos `U_System` / `U_personas` / `U_Menor`).
-Las **figuras se dibujan con el `Canvas`** de un `TPaintBox` (`Rectangle` / `Ellipse` /
-`Polygon` / `LineTo`).
+Version Delphi VCL del sistema de programas del curso.
 
-Universidad Autónoma Chapingo — Departamento de Irrigación. Grupo 4A.
+## Abrir en Delphi
 
-## Estilo del profesor aplicado
+1. Abrir RAD Studio / Delphi.
+2. Elegir `File > Open Project`.
+3. Abrir `P_Sistema.dpr`.
+4. Ejecutar con `F9` o compilar con `Shift+F9`.
 
-- Prefijos de componentes: `E_` edit, `L_` label, `B_` button, `G_` grid, `P_` panel.
-- Conversión con helpers `Val`/`Str`: `Cadena_a_real`, `Cadena_a_byte`, `real_a_Cadena`,
-  `Byte_a_Cadena` (unidad `U_Comun.pas`, equivalente a sus "Librerías").
-- Arreglos fijos `Array[1..75]`, índice 1-based.
-- `TStringGrid` en columnas paralelas para las personas (i, Nombre, Edad, Estatura, Sexo).
-- Menú diseñado en el `.dfm`; cada opción lleva su `Tag` = número de programa.
+## Nota de compilacion
 
-## Estructura (un formulario por categoría)
+En este equipo `dcc32.exe` esta instalado, pero la edicion de Delphi responde:
 
-| Unidad | Formulario | Programas |
-|---|---|---|
-| `U_System.pas/.dfm` | Menú principal (`TMainMenu`) | — |
-| `U_Figuras.pas/.dfm` | Figuras (entradas + `TPaintBox`) | 1-6, 38 |
-| `U_Estadistica.pas/.dfm` | Rejilla de datos + medidas | 9-15, 36-37 |
-| `U_Personas.pas/.dfm` | Rejillas paralelas + 20 consultas | 16-35 |
-| `U_Matrices.pas/.dfm` | Matrices A/B + resultado | 39-42 |
-| `U_Miscelaneos.pas/.dfm` | Par/impar + cuadrática | 7-8 |
-| `U_Comun.pas` | Helpers `Val`/`Str` (sin formulario) | — |
-| `P_Sistema.dpr` | Proyecto principal | — |
+```text
+This version of the product does not support command line compiling.
+```
 
-## Compilar y ejecutar (RAD Studio / Delphi 12 Athens)
+Por eso esta version se compila desde el IDE de Delphi, no desde la terminal.
 
-> **Importante:** la edición de Delphi instalada en este equipo **no permite compilar por línea
-> de comandos** (`dcc32`/`dcc64` responden *"This version of the product does not support command
-> line compiling"*). Por eso el ejecutable se genera **desde el IDE**:
+## Archivos principales
 
-1. Abrir **RAD Studio** (Delphi 12 Athens).
-2. `File → Open Project…` y elegir **`P_Sistema.dpr`** (el IDE crea el `.dproj` automáticamente).
-3. Pulsar **F9** (compilar y ejecutar) o **Shift+F9** (solo compilar).
-4. El ejecutable queda en la carpeta de salida del proyecto (`Win32\Debug` por defecto).
+| Archivo | Contenido |
+|---|---|
+| `P_Sistema.dpr` | Proyecto principal |
+| `U_System.pas/.dfm` | Menu principal |
+| `U_Figuras.pas/.dfm` | Figuras geometricas |
+| `U_Estadistica.pas/.dfm` | Estadistica |
+| `U_Personas.pas/.dfm` | Personas |
+| `U_Matrices.pas/.dfm` | Matrices |
+| `U_Miscelaneos.pas/.dfm` | Miscelaneos |
+| `U_Comun.pas` | Funciones comunes |
 
-Al abrir cada formulario en el diseñador, si Delphi pide reconciliar alguna propiedad del `.dfm`,
-acepte; el código y el `.dfm` están escritos para Delphi 12.
+## Logos de portada
 
-## Nota sobre los logos
+El formulario principal `U_System` muestra dos logos en la cabecera:
 
-Para mantener los `.dfm` legibles **no se incrustaron** las imágenes (UACh / Irrigación). El
-encabezado usa un `TPanel` azul con `TLabel`. Si desea los logos, agregue un `TImage` en
-`U_System` y cargue el PNG en tiempo de diseño; hay copias en
-`delphi/_moderno_archivo/parte_b_vcl/assets/`.
+- `images (1).jpg`: Departamento de Irrigacion.
+- `images.jpg`: imagen agricola/Chapingo.
+
+Las imagenes se cargan al iniciar el sistema. El programa las busca desde la carpeta del
+ejecutable hacia las carpetas superiores, por eso funciona aunque Delphi genere el `.exe` dentro
+de `Win32\Debug`.
+
+## Resumen para exponer
+
+Este sistema concentra los 42 programas del curso en una aplicacion Delphi VCL con menu principal.
+La estructura esta dividida por categorias para que sea facil explicar y demostrar:
+
+- `U_System`: portada con logos, integrantes y menu general.
+- `U_Figuras`: calcula y dibuja figuras geometricas con `TPaintBox` y `Canvas`.
+- `U_Estadistica`: trabaja con datos en `TStringGrid` para mayor, menor, media, mediana, moda,
+  ordenamientos, regresion lineal y desviacion estandar.
+- `U_Personas`: resuelve consultas poblacionales de los programas 16 al 35 usando rejillas por
+  nombre, edad, estatura y sexo.
+- `U_Matrices`: realiza suma, resta, transpuesta e inversa 2x2.
+- `U_Miscelaneos`: incluye numero par/impar y formula cuadratica.
+
+Ruta sugerida de demostracion: abrir la portada, mostrar el menu, ejecutar una figura, despues un
+ejercicio de estadistica, una matriz y cerrar explicando que cada modulo conserva el estilo del
+profesor con formularios, botones, cajas de texto y conversiones `Val`/`Str`.

@@ -11,6 +11,7 @@ object F_System: TF_System
   Font.Name = 'Tahoma'
   Font.Style = []
   Menu = MainMenu1
+  OnCreate = FormCreate
   Position = poScreenCenter
   PixelsPerInch = 96
   TextHeight = 13
@@ -23,11 +24,33 @@ object F_System: TF_System
     Color = clNavy
     ParentBackground = False
     TabOrder = 0
+    object Img_Irrigacion: TImage
+      Left = 20
+      Top = 24
+      Width = 92
+      Height = 92
+      Center = True
+      Proportional = True
+      Stretch = True
+      Transparent = True
+    end
+    object Img_Chapingo: TImage
+      Left = 528
+      Top = 24
+      Width = 92
+      Height = 92
+      Center = True
+      Proportional = True
+      Stretch = True
+      Transparent = True
+    end
     object L_Titulo: TLabel
-      Left = 24
+      Left = 126
       Top = 20
-      Width = 401
+      Width = 388
       Height = 25
+      Alignment = taCenter
+      AutoSize = False
       Caption = 'UNIVERSIDAD AUTONOMA CHAPINGO'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWhite
@@ -37,10 +60,12 @@ object F_System: TF_System
       ParentFont = False
     end
     object L_Subtitulo: TLabel
-      Left = 24
+      Left = 126
       Top = 52
-      Width = 286
+      Width = 388
       Height = 19
+      Alignment = taCenter
+      AutoSize = False
       Caption = 'Departamento de Irrigacion  -  Grupo 4A'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clSilver
@@ -50,10 +75,12 @@ object F_System: TF_System
       ParentFont = False
     end
     object L_Instruccion: TLabel
-      Left = 24
+      Left = 126
       Top = 92
-      Width = 380
+      Width = 388
       Height = 16
+      Alignment = taCenter
+      AutoSize = False
       Caption = 'Elija un programa en el menu de arriba. 42 programas del curso.'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clYellow
@@ -63,15 +90,16 @@ object F_System: TF_System
       ParentFont = False
     end
     object L_Integrantes: TLabel
-      Left = 24
+      Left = 126
       Top = 112
-      Width = 592
-      Height = 28
+      Width = 388
+      Height = 48
+      Alignment = taCenter
       AutoSize = False
       Caption =
         'Integrantes: ELIAS DOMINGUEZ RUBEN  -  BISTRAIN BORRAZ ANGEL GABR' +
-        'IEL  -  CRUZ SIBAJA GIBRAN FRANCISCO  -  TORRES VALENCIA MARIO AL' +
-        'BERTO'
+        'IEL  -  CRUZ SIBAJA GIBRAN FRANCISCO  -  ORTIZ UGARTE JONATAN  -  ' +
+        'TORRES VALENCIA MARIO ALBERTO'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWhite
       Font.Height = -11

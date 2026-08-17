@@ -3,6 +3,7 @@
     - ELIAS DOMINGUEZ RUBEN
     - BISTRAIN BORRAZ ANGEL GABRIEL
     - CRUZ SIBAJA GIBRAN FRANCISCO
+    - ORTIZ UGARTE JONATAN
     - TORRES VALENCIA MARIO ALBERTO
   ================================================================== }
 unit U_Estadistica;
@@ -179,7 +180,7 @@ end;
 procedure TF_Estadistica.B_RegresionClick(Sender: TObject);
 var
   i: integer;
-  sx, sy, sxy, sxx, a, b: real;
+  sx, sy, sxy, sxx, a, b, den: real;
 begin
   if E_N.Text <> '' then N := Cadena_a_entero(E_N.Text);
   if N < 2 then begin M_Resultado.Lines.Add('Se necesitan 2 o mas pares.'); Exit; end;
@@ -194,7 +195,14 @@ begin
     sx := sx + X[i]; sy := sy + Y[i];
     sxy := sxy + X[i] * Y[i]; sxx := sxx + X[i] * X[i];
   end;
-  b := (N * sxy - sx * sy) / (N * sxx - sx * sx);
+  den := N * sxx - sx * sx;
+  if Abs(den) < 1e-9 then
+  begin
+    M_Resultado.Clear;
+    M_Resultado.Lines.Add('No se puede calcular: todas las X son iguales.');
+    Exit;
+  end;
+  b := (N * sxy - sx * sy) / den;
   a := (sy - b * sx) / N;
   M_Resultado.Clear;
   M_Resultado.Lines.Add('Regresion lineal Y = a + b X');

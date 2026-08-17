@@ -132,6 +132,7 @@ object F_Matrices: TF_Matrices
     Height = 21
     TabOrder = 4
     Text = '2'
+    OnKeyPress = SoloEntero
   end
   object E_Cols: TEdit
     Left = 176
@@ -140,6 +141,7 @@ object F_Matrices: TF_Matrices
     Height = 21
     TabOrder = 5
     Text = '2'
+    OnKeyPress = SoloEntero
   end
   object B_Generar: TButton
     Left = 240

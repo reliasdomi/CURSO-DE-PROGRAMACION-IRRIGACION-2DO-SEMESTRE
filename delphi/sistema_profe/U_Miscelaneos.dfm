@@ -98,6 +98,7 @@ object F_Miscelaneos: TF_Miscelaneos
     Height = 21
     TabOrder = 1
     Text = ''
+    OnKeyPress = SoloEnteroSigno
   end
   object B_ParImpar: TButton
     Left = 200
@@ -115,6 +116,7 @@ object F_Miscelaneos: TF_Miscelaneos
     Height = 21
     TabOrder = 3
     Text = ''
+    OnKeyPress = SoloRealSigno
   end
   object E_B: TEdit
     Left = 137
@@ -123,6 +125,7 @@ object F_Miscelaneos: TF_Miscelaneos
     Height = 21
     TabOrder = 4
     Text = ''
+    OnKeyPress = SoloRealSigno
   end
   object E_C: TEdit
     Left = 241
@@ -131,6 +134,7 @@ object F_Miscelaneos: TF_Miscelaneos
     Height = 21
     TabOrder = 5
     Text = ''
+    OnKeyPress = SoloRealSigno
   end
   object B_Cuadratica: TButton
     Left = 330

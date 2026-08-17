@@ -3,6 +3,7 @@
     - ELIAS DOMINGUEZ RUBEN
     - BISTRAIN BORRAZ ANGEL GABRIEL
     - CRUZ SIBAJA GIBRAN FRANCISCO
+    - ORTIZ UGARTE JONATAN
     - TORRES VALENCIA MARIO ALBERTO
   ================================================================== }
 program P_Sistema;
@@ -21,6 +22,7 @@ program P_Sistema;
 
 uses
   Crt,
+  SysUtils,
   U_Comun,
   U_Figuras,
   U_Estadistica,
@@ -28,15 +30,51 @@ uses
   U_Matrices,
   U_Miscelaneos;
 
-procedure Encabezado(const Titulo: string);
+{ Imprime 's' centrado en la fila dada (ancho 80, estilo QBASIC). }
+procedure ImprimeCentrado(fila: integer; const s: string; color: byte);
+var col: integer;
 begin
+  col := (80 - Length(s)) div 2 + 1;
+  if col < 1 then col := 1;
+  TextColor(color);
+  GotoXY(col, fila);
+  Write(s);
+end;
+
+{ Encabezado institucional con caja azul bordeada, paridad con QBASIC. }
+procedure Encabezado(const Titulo: string);
+var
+  fila: integer;
+  borde, lado: string;
+begin
+  TextBackground(Blue);
+  TextColor(White);
   ClrScr;
-  WriteLn('===========================================================');
-  WriteLn('   UNIVERSIDAD AUTONOMA CHAPINGO - IRRIGACION  -  GRUPO 4A');
-  WriteLn('   Integrantes: Elias Dominguez Ruben, Bistrain Borraz Angel Gabriel,');
-  WriteLn('                Cruz Sibaja Gibran Francisco, Torres Valencia Mario Alberto');
-  WriteLn('   ', Titulo);
-  WriteLn('===========================================================');
+
+  borde := '+' + StringOfChar('-', 78) + '+';   { 80 chars }
+  lado  := '|' + StringOfChar(' ', 78) + '|';
+
+  { Marco: filas 1, 5 y 24 cerradas; el resto con lados. }
+  for fila := 1 to 24 do
+  begin
+    GotoXY(1, fila);
+    if (fila = 1) or (fila = 5) or (fila = 24) then
+      Write(borde)
+    else
+      Write(lado);
+  end;
+
+  ImprimeCentrado(2, 'UNIVERSIDAD AUTONOMA CHAPINGO', LightCyan);
+  ImprimeCentrado(3, 'DEPARTAMENTO DE IRRIGACION', LightCyan);
+  ImprimeCentrado(4, 'P R O G R A M A C I O N', White);
+  ImprimeCentrado(6, Titulo, Yellow);
+  ImprimeCentrado(7,
+    'Integrantes: Elias Dominguez, Bistrain Borraz, Cruz Sibaja', LightGreen);
+  ImprimeCentrado(8,
+    'Ortiz Ugarte, Torres Valencia', LightGreen);
+
+  TextColor(White);
+  GotoXY(1, 10);
 end;
 
 procedure Menu_figuras;
@@ -156,6 +194,16 @@ begin
       5: Menu_miscelaneos;
     end;
   until op = 0;
+
+  { Pantalla de despedida estilo QBASIC: caja GRACIAS sobre fondo negro. }
+  TextBackground(Black);
+  TextColor(White);
   ClrScr;
-  WriteLn('Gracias. Programa terminado.');
+  ImprimeCentrado(11, '+----------------+', White);
+  ImprimeCentrado(12, '|    GRACIAS     |', White);
+  ImprimeCentrado(13, '+----------------+', White);
+  GotoXY(1, 15);
+  { Restaurar terminal a estado normal. }
+  TextColor(LightGray);
+  WriteLn;
 end.

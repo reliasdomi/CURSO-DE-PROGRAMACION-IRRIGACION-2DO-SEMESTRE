@@ -5,7 +5,8 @@ rem  Requiere Free Pascal 3.2.2 instalado en C:\FPC.
 rem  Genera bin\P_Sistema.exe
 rem ====================================================================
 setlocal
-set FPC=C:\FPC\3.2.2\bin\i386-Win32\fpc
+cd /d "%~dp0"
+set FPC=C:\FPC\3.2.2\bin\i386-Win32\fpc.exe
 if not exist "%FPC%" (
   echo No se encontro fpc en %FPC%
   echo Instale Free Pascal o ajuste la ruta FPC en este archivo.

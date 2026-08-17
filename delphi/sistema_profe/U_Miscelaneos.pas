@@ -3,6 +3,7 @@
     - ELIAS DOMINGUEZ RUBEN
     - BISTRAIN BORRAZ ANGEL GABRIEL
     - CRUZ SIBAJA GIBRAN FRANCISCO
+    - ORTIZ UGARTE JONATAN
     - TORRES VALENCIA MARIO ALBERTO
   ================================================================== }
 unit U_Miscelaneos;
@@ -37,6 +38,8 @@ type
     procedure B_ParImparClick(Sender: TObject);
     procedure B_CuadraticaClick(Sender: TObject);
     procedure B_SalirClick(Sender: TObject);
+    procedure SoloRealSigno(Sender: TObject; var Key: Char);
+    procedure SoloEnteroSigno(Sender: TObject; var Key: Char);
   public
     procedure Preparar(k: integer);
   end;
@@ -51,9 +54,26 @@ uses
 
 {$R *.dfm}
 
+{ Real con signo: digitos, punto, menos y borrar (coeficientes a,b,c). }
+procedure TF_Miscelaneos.SoloRealSigno(Sender: TObject; var Key: Char);
+begin
+  if not (Key in ['0'..'9', '.', '-', #8]) then Key := #0;
+end;
+
+{ Entero con signo: digitos, menos y borrar. }
+procedure TF_Miscelaneos.SoloEnteroSigno(Sender: TObject; var Key: Char);
+begin
+  if not (Key in ['0'..'9', '-', #8]) then Key := #0;
+end;
+
 procedure TF_Miscelaneos.B_ParImparClick(Sender: TObject);
 var n: integer;
 begin
+  if Trim(E_Numero.Text) = '' then
+  begin
+    L_ResPar.Caption := 'Escriba un numero entero.';
+    Exit;
+  end;
   n := Cadena_a_entero(E_Numero.Text);
   if n mod 2 = 0 then
     L_ResPar.Caption := 'El numero ' + Entero_a_Cadena(n, 1) + ' es PAR'

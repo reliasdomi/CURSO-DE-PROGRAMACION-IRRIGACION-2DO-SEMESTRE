@@ -3,6 +3,7 @@
     - ELIAS DOMINGUEZ RUBEN
     - BISTRAIN BORRAZ ANGEL GABRIEL
     - CRUZ SIBAJA GIBRAN FRANCISCO
+    - ORTIZ UGARTE JONATAN
     - TORRES VALENCIA MARIO ALBERTO
   ================================================================== }
 unit U_Matrices;
@@ -48,6 +49,7 @@ type
     procedure B_TranspuestaClick(Sender: TObject);
     procedure B_InversaClick(Sender: TObject);
     procedure B_SalirClick(Sender: TObject);
+    procedure SoloEntero(Sender: TObject; var Key: Char);
   private
     F, C: integer;
     procedure Dimensiona(G: TStringGrid; filas, cols: integer);
@@ -67,6 +69,12 @@ uses
   U_Comun;
 
 {$R *.dfm}
+
+{ Solo digitos y borrar para filas/columnas (estilo filtro del profe). }
+procedure TF_Matrices.SoloEntero(Sender: TObject; var Key: Char);
+begin
+  if not (Key in ['0'..'9', #8]) then Key := #0;
+end;
 
 procedure TF_Matrices.Dimensiona(G: TStringGrid; filas, cols: integer);
 begin
@@ -151,7 +159,7 @@ begin
   E_Filas.Text := '2'; E_Cols.Text := '2';
   Lee_matriz(G_A, A, 2, 2);
   det := A[1, 1] * A[2, 2] - A[1, 2] * A[2, 1];
-  if det = 0 then
+  if Abs(det) < 1e-9 then
   begin
     L_Mensaje.Caption := 'Determinante = 0: la matriz A no tiene inversa.';
     Exit;

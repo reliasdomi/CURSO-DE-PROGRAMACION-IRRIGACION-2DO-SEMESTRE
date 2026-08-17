@@ -92,6 +92,7 @@ object F_Figuras: TF_Figuras
     Height = 21
     TabOrder = 1
     Text = ''
+    OnKeyPress = SoloReal
   end
   object E_2: TEdit
     Left = 130
@@ -100,6 +101,7 @@ object F_Figuras: TF_Figuras
     Height = 21
     TabOrder = 2
     Text = ''
+    OnKeyPress = SoloReal
   end
   object E_3: TEdit
     Left = 130
@@ -108,6 +110,7 @@ object F_Figuras: TF_Figuras
     Height = 21
     TabOrder = 3
     Text = ''
+    OnKeyPress = SoloReal
   end
   object E_4: TEdit
     Left = 130
@@ -116,6 +119,7 @@ object F_Figuras: TF_Figuras
     Height = 21
     TabOrder = 4
     Text = ''
+    OnKeyPress = SoloReal
   end
   object B_Calcular: TButton
     Left = 16
