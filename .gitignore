@@ -33,3 +33,9 @@ Thumbs.db
 *.bak
 *~
 *.~*
+
+# Respaldos, comprimidos y material de terceros (no se publican)
+_RESPALDO*/
+materiales_profesor/
+/*.zip
+/*.rar

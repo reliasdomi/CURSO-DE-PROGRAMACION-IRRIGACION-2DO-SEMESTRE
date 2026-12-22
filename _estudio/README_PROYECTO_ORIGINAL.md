@@ -14,7 +14,7 @@ Carpeta limpia para entrega del proyecto.
 ## Pascal: ejecutar
 
 ```bat
-cd /d C:\Users\relia\Documents\CURSO-DE-PROGRAMACION-IRRIGACION-2DO-SEMESTRE\pascal\sistema_profe
+cd pascal\sistema_profe
 bin\P_Sistema.exe
 ```
 
@@ -23,7 +23,7 @@ bin\P_Sistema.exe
 Requiere Free Pascal 3.2.2 en `C:\FPC\3.2.2`.
 
 ```bat
-cd /d C:\Users\relia\Documents\CURSO-DE-PROGRAMACION-IRRIGACION-2DO-SEMESTRE\pascal\sistema_profe
+cd pascal\sistema_profe
 compilar.cmd
 ```
 
@@ -35,8 +35,4 @@ pascal\sistema_profe\bin\P_Sistema.exe
 
 ## Respaldo
 
-Las versiones alternativas, materiales extra, archivos comprimidos y archivos intermedios se guardaron en:
-
-```text
-_RESPALDO_VERSIONES_2026-06-24
-```
+Las versiones alternativas, materiales extra, archivos comprimidos y archivos intermedios ya no forman parte del repositorio (siguen en el historial de Git).
