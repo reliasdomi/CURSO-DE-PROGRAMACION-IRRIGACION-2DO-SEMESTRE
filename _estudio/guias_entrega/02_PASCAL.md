@@ -29,7 +29,6 @@ numerados, pero las figuras se dibujan en una **ventana gráfica real** con la u
 | `U_Personas.pas` | 20 consultas poblacionales (16-35), arreglos paralelos |
 | `U_Matrices.pas` | 39-42 |
 | `U_Miscelaneos.pas` | 7-8 |
-| `Console.pas`, `Librerias.pas` | Unidades del profesor |
 
 ## Puntos para explicar
 

@@ -28,7 +28,7 @@ Este material es para **estudiar y exponer mejor** las tres entregas del curso: 
    Explicar que aquí se usan los comandos `SCREEN`, `LINE`, `CIRCLE`.
 3. **Free Pascal (5 min).** Correr `bin\P_Sistema.exe`. Mostrar que es **terminal** pero
    abre una **ventana gráfica real** (unit `Graph`) para las figuras. Resaltar el estilo
-   del profesor: `Val`/`Str`, arreglos `[1..75]`, unidades `Console.pas`/`Librerias.pas`.
+   del profesor: `Val`/`Str`, arreglos `[1..75]`.
 4. **Delphi VCL (5 min).** Correr el `.exe` (compilado con F9 en RAD Studio). Mostrar el
    `TMainMenu`, capturar personas en las rejillas, dibujar una figura en el `TPaintBox`.
    Resaltar los prefijos `E_`/`L_`/`B_`/`G_` y los helpers `Cadena_a_real`.

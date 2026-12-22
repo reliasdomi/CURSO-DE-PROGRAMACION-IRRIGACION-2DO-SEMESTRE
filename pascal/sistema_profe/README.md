@@ -18,7 +18,6 @@ Version principal del proyecto en Free Pascal, estilo profesor.
 | `U_Personas.pas` | Consultas de personas |
 | `U_Matrices.pas` | Matrices |
 | `U_Miscelaneos.pas` | Par/impar y formula cuadratica |
-| `Console.pas`, `Librerias.pas` | Unidades auxiliares del profesor |
 
 ## Compilar
 
